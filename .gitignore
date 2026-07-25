@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local env / secrets
+.env
+
+# Raw and derived data (too large for git)
+data/
+data_Q1_2026/
+parquet/
+warehouse.duckdb
+
+# Model / preprocessing artifacts
+artifacts/
