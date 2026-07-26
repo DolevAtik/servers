@@ -208,9 +208,11 @@ def train(args: argparse.Namespace) -> int:
         print(f"gpu={torch.cuda.get_device_name(0)}")
 
     splits = load_bundle(Path(args.data))
-    X_train = np.asarray(splits["X_train"], dtype=np.float32)
-    X_val = np.asarray(splits["X_validation"], dtype=np.float32)
-    X_test = np.asarray(splits["X_test"], dtype=np.float32)
+    # np.array (not asarray) so each split is a single contiguous, writable copy
+    # that torch.from_numpy can then wrap in place — one copy, not two.
+    X_train = np.array(splits["X_train"], dtype=np.float32, order="C")
+    X_val = np.array(splits["X_validation"], dtype=np.float32, order="C")
+    X_test = np.array(splits["X_test"], dtype=np.float32, order="C")
     y_train = np.asarray(splits["y_train"]).ravel().astype(np.float32)
     y_val = np.asarray(splits["y_validation"]).ravel().astype(np.float32)
     y_test = np.asarray(splits["y_test"]).ravel().astype(np.float32)
@@ -220,22 +222,21 @@ def train(args: argparse.Namespace) -> int:
         f"pos_rate_train={y_train.mean():.4f}"
     )
 
-    train_ds = TensorDataset(
-        torch.from_numpy(np.ascontiguousarray(X_train).copy()),
-        torch.from_numpy(np.ascontiguousarray(y_train).copy()).unsqueeze(1),
-    )
-    val_ds = TensorDataset(
-        torch.from_numpy(np.ascontiguousarray(X_val).copy()),
-        torch.from_numpy(np.ascontiguousarray(y_val).copy()).unsqueeze(1),
-    )
-    test_ds = TensorDataset(
-        torch.from_numpy(np.ascontiguousarray(X_test).copy()),
-        torch.from_numpy(np.ascontiguousarray(y_test).copy()).unsqueeze(1),
-    )
+    train_ds = TensorDataset(torch.from_numpy(X_train), torch.from_numpy(y_train).unsqueeze(1))
+    val_ds = TensorDataset(torch.from_numpy(X_val), torch.from_numpy(y_val).unsqueeze(1))
+    test_ds = TensorDataset(torch.from_numpy(X_test), torch.from_numpy(y_test).unsqueeze(1))
 
     pin = device.type == "cuda"
+    # A trailing batch of exactly one row makes BatchNorm1d raise in train mode,
+    # so drop it — and only it — when the split size works out that way.
+    drop_last = len(train_ds) % args.batch_size == 1
     train_loader = DataLoader(
-        train_ds, batch_size=args.batch_size, shuffle=True, num_workers=args.workers, pin_memory=pin
+        train_ds,
+        batch_size=args.batch_size,
+        shuffle=True,
+        num_workers=args.workers,
+        pin_memory=pin,
+        drop_last=drop_last,
     )
     val_loader = DataLoader(
         val_ds, batch_size=args.batch_size, shuffle=False, num_workers=args.workers, pin_memory=pin

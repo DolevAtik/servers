@@ -1,5 +1,10 @@
 ﻿# Sync this project folder to Google Drive (one-way: local -> Drive).
 # Excludes .venv (recreate with: uv sync).
+# Excludes the raw/derived data dirs -- they are ~11 GB and stall the Drive
+# upload queue, which blocks the notebooks and code behind them.
+# Excludes .env (secrets must not leave the machine).
+# Excludes .git (1.8 GB of objects, already backed up on the GitHub remote;
+# syncing a live repo through a cloud mirror can also corrupt it).
 
 $ErrorActionPreference = "Stop"
 $Local = "C:\Users\User\servers"
@@ -16,8 +21,8 @@ $cmd = @(
     "`"$Local`""
     "`"$Drive`""
     "/E"
-    "/XD", ".venv", "__pycache__", ".ipynb_checkpoints"
-    "/XF", "*.pyc", "_drive_upload.log"
+    "/XD", ".venv", "__pycache__", ".ipynb_checkpoints", "data", "data_Q1_2026", "parquet", ".git"
+    "/XF", "*.pyc", "_drive_upload.log", ".env"
     "/MT:8", "/R:1", "/W:2", "/NFL", "/NDL", "/NP", "/XO"
 ) -join " "
 
