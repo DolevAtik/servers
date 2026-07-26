@@ -3,10 +3,10 @@
 Reads a Parquet table, fits a sklearn ColumnTransformer on the train split
 only, and writes the six-key bundle that train_dnn.py / Notebook 05 expect.
 
-Usage:
-    uv run preprocess.py
-    uv run preprocess.py --input data/training_full.parquet
-    uv run preprocess.py --input data/training_reduced.parquet --out-dir artifacts
+Usage (from the project root):
+    uv run extras/preprocess.py
+    uv run extras/preprocess.py --input data/training_full.parquet
+    uv run extras/preprocess.py --input data/training_reduced.parquet --out-dir artifacts
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parent.parent   # this script lives in extras/
 DEFAULT_INPUT = ROOT / "data" / "training_reduced.parquet"
 DEFAULT_OUT = ROOT / "artifacts"
 TARGET = "failure"

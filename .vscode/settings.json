@@ -1,0 +1,29 @@
+{
+  // ---------------------------------------------------------------------------
+  // Python interpreter
+  // ---------------------------------------------------------------------------
+  // .venv is the only environment that has the project dependencies
+  // (numpy, pandas, matplotlib, seaborn, sklearn, duckdb, pyarrow, torch).
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+
+  // .venv-1 was created empty (ipykernel + pip only) and selecting it as the
+  // notebook kernel fails with "No module named 'numpy'". Hide it from the
+  // kernel picker. Remove this entry if .venv-1 ever becomes a real environment.
+  "jupyter.kernels.excludePythonEnvironments": [
+    "c:\\Users\\User\\servers\\.venv-1\\Scripts\\python.exe"
+  ],
+
+  // ---------------------------------------------------------------------------
+  // Code Runner
+  // ---------------------------------------------------------------------------
+  // The Run (play) icon in the editor title bar sends the active file to Code
+  // Runner, which has no executor for .ipynb and answers "Code language not
+  // supported or defined." Notebooks are run with their own Run All button or
+  // Shift+Enter, so the icon only causes confusion here. Ctrl+Alt+N still runs
+  // plain .py scripts.
+  "code-runner.showRunIconInEditorTitleMenu": false,
+
+  // Run .py scripts in the integrated terminal (inside the activated .venv)
+  // instead of the read-only Output panel.
+  "code-runner.runInTerminal": true
+}

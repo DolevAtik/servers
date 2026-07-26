@@ -15,7 +15,7 @@ from pathlib import Path
 
 import duckdb
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parent.parent   # this script lives in extras/
 DATA_DIR = ROOT / "data"
 PARQUET_DIR = ROOT / "parquet"
 WAREHOUSE = ROOT / "warehouse.duckdb"

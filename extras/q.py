@@ -1,9 +1,9 @@
 """Run SQL against the drive-stats warehouse.
 
-Usage:
-    uv run q.py "SELECT model, count(*) FROM drive_stats GROUP BY 1 ORDER BY 2 DESC"
-    uv run q.py --file report.sql
-    uv run q.py            # interactive prompt
+Usage (from the project root):
+    uv run extras/q.py "SELECT model, count(*) FROM drive_stats GROUP BY 1 ORDER BY 2 DESC"
+    uv run extras/q.py --file report.sql
+    uv run extras/q.py            # interactive prompt
 """
 
 from __future__ import annotations
@@ -14,7 +14,8 @@ from pathlib import Path
 
 import duckdb
 
-WAREHOUSE = Path(__file__).parent / "warehouse.duckdb"
+ROOT = Path(__file__).resolve().parent.parent   # this script lives in extras/
+WAREHOUSE = ROOT / "warehouse.duckdb"
 
 
 def run(con: duckdb.DuckDBPyConnection, sql: str) -> None:

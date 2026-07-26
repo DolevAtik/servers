@@ -3,12 +3,12 @@
 # Run from the project root after: uv sync
 #
 # Usage:
-#   bash run_hpc.sh                 # full Q1 data
-#   bash run_hpc.sh reduced         # sampled set (laptop-scale)
-#   bash run_hpc.sh full 512        # full data, batch size 512
+#   bash extras/run_hpc.sh                 # full Q1 data
+#   bash extras/run_hpc.sh reduced         # sampled set (laptop-scale)
+#   bash extras/run_hpc.sh full 512        # full data, batch size 512
 
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."   # this script lives in extras/; work from the project root
 
 MODE="${1:-full}"
 BATCH="${2:-256}"
@@ -27,10 +27,10 @@ else
 fi
 
 echo "==> preprocess → artifacts/preprocessed_data.joblib"
-uv run preprocess.py --input "$INPUT" --out-dir artifacts
+uv run extras/preprocess.py --input "$INPUT" --out-dir artifacts
 
 echo "==> train DNN (batch=$BATCH)"
-uv run train_dnn.py \
+uv run extras/train_dnn.py \
   --data artifacts/preprocessed_data.joblib \
   --out-dir artifacts \
   --batch-size "$BATCH" \

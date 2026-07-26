@@ -1,9 +1,9 @@
 """Train ServerFailureNet on the NB03 / preprocess.py joblib bundle.
 
-Usage:
-    uv run train_dnn.py
-    uv run train_dnn.py --data artifacts/preprocessed_data.joblib --epochs 100 --batch-size 256
-    uv run train_dnn.py --device cuda
+Usage (from the project root):
+    uv run extras/train_dnn.py
+    uv run extras/train_dnn.py --data artifacts/preprocessed_data.joblib --epochs 100 --batch-size 256
+    uv run extras/train_dnn.py --device cuda
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ from sklearn.metrics import (
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parent.parent   # this script lives in extras/
 DEFAULT_BUNDLE = ROOT / "artifacts" / "preprocessed_data.joblib"
 DEFAULT_OUT = ROOT / "artifacts"
 

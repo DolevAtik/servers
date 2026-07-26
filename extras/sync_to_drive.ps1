@@ -21,7 +21,7 @@ $cmd = @(
     "`"$Local`""
     "`"$Drive`""
     "/E"
-    "/XD", ".venv", "__pycache__", ".ipynb_checkpoints", "data", "data_Q1_2026", "parquet", ".git"
+    "/XD", ".venv", ".venv-1", "__pycache__", ".ipynb_checkpoints", "data", "data_Q1_2026", "parquet", ".git"
     "/XF", "*.pyc", "_drive_upload.log", ".env"
     "/MT:8", "/R:1", "/W:2", "/NFL", "/NDL", "/NP", "/XO"
 ) -join " "
