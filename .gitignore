@@ -12,11 +12,13 @@ wheels/
 # Local env / secrets
 .env
 
-# Raw and derived data (too large for git)
-data/
+# Source data — too large for git, kept locally
+Toshiba_DATA/
 data_Q1_2026/
-parquet/
-warehouse.duckdb
 
-# Model / preprocessing artifacts
+# Everything the notebooks produce — rebuilt by re-running 01 → 04
+outputs/
+
+# Leftovers from the earlier Seagate/Q1 pipeline
+data/
 artifacts/
